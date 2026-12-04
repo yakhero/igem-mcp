@@ -1,0 +1,28 @@
+name: live API check
+
+# The iGEM Registry API is young and undocumented. This runs weekly against the
+# real API so a breaking change upstream surfaces here rather than in someone's
+# cloning session. It is deliberately separate from `tests`, so an upstream
+# outage never blocks a pull request.
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -e ".[dev]"
+
+      - name: Probe the Registry API
+        run: python examples/check_live_api.py

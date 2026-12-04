@@ -1,0 +1,34 @@
+[project]
+name = "igem-mcp"
+version = "0.1.0"
+description = "MCP server for the iGEM Registry of Standard Biological Parts and BioBrick design work"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["igem", "mcp", "synthetic-biology", "biobrick", "bioinformatics"]
+classifiers = [
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+  "License :: OSI Approved :: MIT License",
+]
+dependencies = [
+  "mcp>=1.2",
+  "httpx>=0.27",
+  "biopython>=1.83",
+  "pydantic>=2.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+igem-mcp = "igem_mcp.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/igem_mcp"]
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
