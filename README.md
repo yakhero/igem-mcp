@@ -159,6 +159,14 @@ recognition site. That is intentional: a part is screened for submission into a
 larger construct, where such a site *will* be cut. Verified as the cause of the
 only systematic disagreement observed.
 
+### What is not verified
+
+**No wet-lab validation.** Nothing here has been tested at the bench. Whether a designed primer amplifies, or a simulated assembly ligates, has not been confirmed experimentally.
+
+**No review by a practitioner.** The author has not performed BioBrick or Golden Gate cloning. Three things rest on judgement rather than an external standard: the primer design model (the Tm method and the length cap), the RFC10 scar rules against what teams do in practice, and the screening thresholds (GC window size, homopolymer length, repeat length).
+
+The restriction-site logic is the well-covered part, because REBASE and a published map can settle it. Those three cannot be settled that way. Review by someone who does this work at the bench is worth more to this project than a star — if something here is wrong, please open an issue.
+
 ## Scope and limits
 
 - **Read-only.** Submitting parts needs an authenticated iGEM account; this
