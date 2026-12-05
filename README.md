@@ -1,5 +1,9 @@
 # igem-mcp
 
+[![tests](https://github.com/yakhero/igem-mcp/actions/workflows/tests.yml/badge.svg)](https://github.com/yakhero/igem-mcp/actions/workflows/tests.yml)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 An MCP server that connects Claude (or any MCP client) to the **iGEM Registry of
 Standard Biological Parts**, plus offline tools for the BioBrick design work
 that surrounds it.
@@ -59,9 +63,9 @@ teams normally do by hand in SnapGene or Benchling:
 Requires Python 3.10+.
 
 ```bash
-git clone <your-repo-url> igem-mcp
+git clone https://github.com/yakhero/igem-mcp.git
 cd igem-mcp
-pip install -e .
+pip install -e ".[dev]"
 ```
 
 ## Check it works
